@@ -1,0 +1,607 @@
+/* ========================================
+   ClinicalBridge Dashboard
+   ======================================== */
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* ========================================
+   Main Layout
+   ======================================== */
+
+.dashboard {
+  width: 96%;
+  max-width: 2400px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+.dashboard > header {
+  min-width: 0;
+  max-width: 100%;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #dce3eb;
+}
+
+.dashboard h1 {
+  margin: 0;
+  color: #2968a7;
+  font-size: 2.5rem;
+}
+
+.dashboard > header p {
+  margin-top: 1rem;
+  color: #818fa3;
+  font-size: 1.5rem;
+}
+
+.dashboard-content {
+  display: grid;
+  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  gap: 1.5rem;
+  align-items: start;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* ========================================
+   Application Overview
+   ======================================== */
+
+.application-overview {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0 0 1rem;
+  padding: 1rem 1.5rem;
+
+  background: #ffffff;
+  border: 1px solid #dce3eb;
+  border-radius: 12px;
+
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.application-overview > h2 {
+  margin: 0 0 0.5rem;
+}
+
+.application-overview h3 {
+  margin: 1.5rem 0 0.75rem;
+  color: #256080;
+  text-align: left;
+}
+
+.application-overview > p {
+  margin-bottom: 0.75rem;
+  line-height: 1.5;
+}
+
+.application-overview ul {
+  margin: 0 0 1.25rem;
+  padding-left: 1.5rem;
+  line-height: 1.8;
+  text-align: left;
+  list-style-position: outside;
+}
+
+.application-overview li {
+  margin-bottom: 0.35rem;
+  text-align: left;
+}
+
+.application-overview strong {
+  font-weight: 600;
+}
+
+.application-overview .demo-disclaimer {
+  margin: 0.75rem 0 !important;
+  padding: 0.65rem 0.85rem;
+  line-height: 1.5;
+}
+
+.overview-details {
+  margin-top: 0.75rem;
+}
+
+.overview-details summary {
+  color: #0369a1;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.overview-details summary:hover {
+  text-decoration: underline;
+}
+
+.overview-details summary:focus-visible {
+  outline: 2px solid #0284c7;
+  outline-offset: 3px;
+}
+
+.overview-details-content {
+  padding-top: 1rem;
+  text-align: left;
+}
+
+.overview-details-content h3 {
+  margin-top: 0.75rem;
+}
+
+.overview-details-content p {
+  line-height: 1.6;
+}
+
+/* ========================================
+   Demonstration Disclaimer
+   ======================================== */
+
+.demo-disclaimer {
+  margin: 1.5rem 0 0 !important;
+  padding: 1rem;
+
+  background: #eff6ff;
+  border-left: 4px solid #0369a1;
+  border-radius: 4px;
+
+  color: #334155;
+  text-align: left;
+  line-height: 1.6;
+}
+
+/* ========================================
+   Panels
+   ======================================== */
+
+.message-list-panel,
+.message-detail-panel {
+  min-width: 0;
+  max-width: 100%;
+  padding: 1.5rem;
+
+  background: #ffffff;
+  border: 1px solid #dce3eb;
+  border-radius: 12px;
+
+  box-sizing: border-box;
+  text-align: left;
+}
+
+/* ========================================
+   Headings
+   ======================================== */
+
+.dashboard h2 {
+  margin-top: 0;
+  color: #17324d;
+}
+
+.dashboard h3 {
+  margin-top: 1.5rem;
+  color: #256080;
+}
+
+/* ========================================
+   Message Toolbar
+   ======================================== */
+
+.message-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.message-toolbar button {
+  padding: 10px 16px;
+
+  background-color: #0369a1;
+  color: white;
+
+  border: none;
+  border-radius: 6px;
+
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.message-toolbar button:hover:not(:disabled) {
+  background-color: #075985;
+  text-decoration: none;
+}
+
+.message-toolbar button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* ========================================
+   Status Messages
+   ======================================== */
+
+.message-status {
+  text-align: left;
+}
+
+.message-status:empty {
+  display: none;
+}
+
+.message-status p {
+  margin: 0 0 12px;
+}
+
+.success-message {
+  color: #15803d;
+}
+
+.error-message,
+.dashboard [role="alert"] {
+  color: #b91c1c;
+}
+
+/* ========================================
+   Message Filters
+   ======================================== */
+
+.message-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.message-filters label {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 180px;
+  min-width: 0;
+  gap: 6px;
+
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.message-filters input,
+.message-filters select {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 12px;
+
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+
+  background: white;
+  color: #1e293b;
+  font: inherit;
+}
+
+.message-filters input:focus,
+.message-filters select:focus {
+  outline: 2px solid #0284c7;
+  outline-offset: 1px;
+}
+
+/* ========================================
+   Clinical Messages Table
+   ======================================== */
+
+.message-list-panel {
+  overflow-x: auto;
+}
+
+.dashboard table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.dashboard th,
+.dashboard td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid #e5eaf0;
+}
+
+.dashboard th {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.dashboard button {
+  cursor: pointer;
+}
+
+.dashboard table button {
+  padding: 0;
+
+  background: transparent;
+  border: none;
+  color: #0369a1;
+
+  font: inherit;
+  text-align: left;
+}
+
+.dashboard table button:hover {
+  text-decoration: underline;
+}
+
+.dashboard table button[aria-pressed="true"] {
+  font-weight: 700;
+  color: #17324d;
+}
+
+/* ========================================
+   Message Inspector
+   ======================================== */
+
+.dashboard dl {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+.dashboard dt {
+  font-weight: 600;
+  color: #475569;
+}
+
+.dashboard dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.dashboard pre {
+  max-width: 100%;
+  padding: 1rem;
+
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 8px;
+
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+
+  font-size: 0.8rem;
+  line-height: 1.6;
+  text-align: left;
+}
+
+/* ========================================
+   Responsive Layout
+   ======================================== */
+
+/* Stack panels before they become cramped */
+
+@media (max-width: 1200px) {
+  .dashboard-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dashboard {
+    padding: 1rem;
+  }
+}
+
+/* ========================================
+   Small Screens
+   ======================================== */
+
+@media (max-width: 600px) {
+  .dashboard {
+    width: 100%;
+    padding: 0.75rem;
+  }
+
+  .application-overview {
+    padding: 1rem;
+  }
+
+  .message-list-panel,
+  .message-detail-panel {
+    padding: 1rem;
+  }
+
+  .message-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .message-filters label {
+    flex-basis: auto;
+  }
+
+  .dashboard > header p {
+    font-size: 1.1rem;
+  }
+
+  .dashboard h1 {
+    font-size: 2rem;
+  }
+}
+
+/* ========================================
+   Mobile
+   ======================================== */
+
+@media (max-width: 480px) {
+  .dashboard dl {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard table {
+    font-size: 0.8rem;
+  }
+
+  .dashboard th,
+  .dashboard td {
+    padding: 0.4rem;
+  }
+
+  .message-toolbar button {
+    flex: 1 1 auto;
+  }
+}
+
+/* ========================================
+   Empty Message States
+   ======================================== */
+
+.empty-message {
+  margin: 1rem 0;
+  padding: 1.25rem;
+
+  background: #f1f5f9;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+
+  color: #475569;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  text-align: left;
+}
+
+/* ========================================
+   Scrollable Clinical Messages
+   ======================================== */
+
+.message-table-container {
+  width: 100%;
+  height: 500px;
+  max-width: 100%;
+
+  overflow-x: auto;
+  overflow-y: auto;
+
+  border: 1px solid #e5eaf0;
+  border-radius: 8px;
+
+  box-sizing: border-box;
+  scrollbar-gutter: stable;
+}
+
+.message-table-container table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.message-table-container thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.message-table-container th {
+  background: #f1f5f9;
+}
+
+/* ========================================
+   Message Count Indicator
+   ======================================== */
+
+.message-count {
+  margin: 0 0 12px;
+  padding: 6px 10px;
+
+  background: #f1f5f9;
+  border-radius: 6px;
+
+  color: #475569;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-align: left;
+}
+
+/* ========================================
+   Pagination Summary
+   ======================================== */
+
+.pagination-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+
+  margin-bottom: 16px;
+  padding: 10px 14px;
+
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+
+  color: #1e40af;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+/* ========================================
+   Pagination Controls
+   ======================================== */
+
+.pagination-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 16px;
+  padding: 12px;
+}
+
+.pagination-controls button {
+  padding: 8px 16px;
+  background: #0369a1;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pagination-controls button:hover:not(:disabled) {
+  background: #075985;
+}
+
+.pagination-controls button:disabled {
+  background: #cbd5e1;
+  color: #64748b;
+  cursor: not-allowed;
+}
+
+.pagination-controls span {
+  color: #475569;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* ========================================
+   Stable Pagination Layout
+   ======================================== */
+
+.message-results {
+  min-height: 300px;
+}
+
+.loading-indicator {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  background: #eff6ff;
+  border-radius: 6px;
+  color: #1e40af;
+  text-align: left;
+}

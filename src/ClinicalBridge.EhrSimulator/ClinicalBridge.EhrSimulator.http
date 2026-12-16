@@ -1,0 +1,6 @@
+@ClinicalBridge.EhrSimulator_HostAddress = http://localhost:5138
+
+GET {{ClinicalBridge.EhrSimulator_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,114 @@
+name: clinicalbridge
+
+services:
+  postgres:
+    image: postgres:18
+    container_name: clinicalbridge-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: clinicalbridge
+      POSTGRES_USER: clinicalbridge
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+
+    ports:
+      - "127.0.0.1:5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  research:
+    build:
+      context: ./src/clinicalbridge-research
+      dockerfile: Dockerfile
+
+    image: clinicalbridge-research:dev
+    container_name: clinicalbridge-research
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: clinicalbridge
+      POSTGRES_USER: clinicalbridge
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+
+    ports:
+      - "127.0.0.1:8002:8002"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  middleware:
+    build:
+      context: ./src/clinicalbridge-middleware
+      dockerfile: Dockerfile
+
+    image: clinicalbridge-middleware:dev
+    container_name: clinicalbridge-middleware
+    restart: unless-stopped
+
+    environment:
+      MLLP_HOST: "0.0.0.0"
+      MLLP_PORT: "2575"
+      RESEARCH_API_URL: "http://research:8002"
+
+    ports:
+      - "127.0.0.1:8001:8001"
+      - "127.0.0.1:2575:2575"
+
+    depends_on:
+      research:
+        condition: service_started
+
+  ehr:
+    build:
+      context: ./src/ClinicalBridge.EhrSimulator
+      dockerfile: Dockerfile
+
+    image: clinicalbridge-ehr:dev
+    container_name: clinicalbridge-ehr
+    restart: unless-stopped
+
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: "http://0.0.0.0:8080"
+      Mllp__Host: middleware
+      Mllp__Port: "2575"
+      Mllp__TimeoutSeconds: "10"
+
+    ports:
+      - "127.0.0.1:5001:8080"
+
+    depends_on:
+      middleware:
+        condition: service_started
+
+  web:
+    build:
+      context: ./src/clinicalbridge-web
+      dockerfile: Dockerfile
+
+    image: clinicalbridge-web:dev
+    container_name: clinicalbridge-web
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:8085:80"
+
+    depends_on:
+      - research
+      - ehr
+
+volumes:
+  postgres_data:
