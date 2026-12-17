@@ -1,6 +1,5 @@
 const EHR_API_URL =
-  import.meta.env.VITE_EHR_API_URL ??
-  "http://127.0.0.1:5001";
+  import.meta.env.VITE_EHR_API_URL ?? "";
 
 export interface AdtSendResponse {
   patient: {

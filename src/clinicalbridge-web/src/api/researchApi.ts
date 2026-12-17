@@ -1,6 +1,5 @@
 const API_BASE_URL =
-  import.meta.env.VITE_RESEARCH_API_URL ??
-  "http://127.0.0.1:8002";
+  import.meta.env.VITE_RESEARCH_API_URL ?? "";
 
 export interface ClinicalMessageSummary {
   id: number;
