@@ -207,6 +207,16 @@ export default function App() {
         Select a clinical message to inspect its original HL7
         content and normalized research data.
       </p>
+      <p>
+        <a
+          href="https://github.com/psc264/ClinicalBridge"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="github-link"
+        >
+          View source code on GitHub
+        </a>
+      </p>
     </div>
   </details>
 </section>
